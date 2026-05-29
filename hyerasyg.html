@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyera cantik</title>
+    <!-- Tailwind CSS untuk styling responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts untuk tipografi elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'burgundy-900': '#4a0404',
+                        'burgundy-800': '#5d0b13',
+                        'burgundy-700': '#711122',
+                        'burgundy-600': '#841731',
+                        'burgundy-500': '#981e40',
+                        'gold-light': '#fdf2d0',
+                        'gold': '#d4af37',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite both',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        heartbeat: {
+                            'from': { transform: 'scale(1)', transformOrigin: 'center center', animationTimingFunction: 'ease-out' },
+                            '10%': { transform: 'scale(0.91)', animationTimingFunction: 'ease-in' },
+                            '17%': { transform: 'scale(0.98)', animationTimingFunction: 'ease-out' },
+                            '33%': { transform: 'scale(0.87)', animationTimingFunction: 'ease-in' },
+                            '45%': { transform: 'scale(1)', animationTimingFunction: 'ease-out' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            /* Latar belakang gradien dari maroon ke burgundy gelap */
+            background: linear-gradient(135deg, #4a0404 0%, #2a0000 100%);
+            color: #fdf2d0; /* Warna teks emas muda */
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Container untuk efek partikel/kelopak bunga */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Gaya khusus untuk tombol 'Tidak' agar berlari menghindari kursor */
+        #btn-no {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Efek kaca (Glassmorphism) untuk kartu */
+        .glass-card {
+            background: rgba(113, 17, 34, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Transisi halus untuk antar langkah */
+        .step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .step.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Dekorasi garis melengkung */
+        .ornament-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col items-center justify-center min-h-screen p-4">
+
+    <canvas id="particles-js"></canvas>
+
+    <div class="content-wrapper w-full max-w-lg mx-auto flex flex-col items-center justify-center h-full">
+        
+        <div id="step1" class="step active flex-col items-center text-center animate-fade-in-up glass-card p-10 rounded-3xl w-full">
+            <h1 class="font-serif text-3xl md:text-4xl font-bold mb-4 text-gold-light pt-4">Hi kak!</h1>
+            <div class="ornament-line"></div>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 font-light italic">
+                Ada sesuatu yang pengen isel sampaikan...
+            </p>
+            <button onclick="nextStep(2)" class="group relative px-8 py-3 font-semibold text-burgundy-900 bg-gradient-to-r from-gold to-yellow-200 rounded-full overflow-hidden shadow-lg hover:shadow-gold/50 transition-all duration-300 transform hover:-translate-y-1">
+                <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                <span class="relative flex items-center gap-2">
+                    Buka Pesan <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </button>
+        </div>
+
+        <div id="step2" class="step flex-col items-center text-center glass-card p-8 md:p-12 rounded-3xl w-full">
+            <div class="text-red-500 mb-4 animate-float">
+                <i class="fa-solid fa-heart text-5xl drop-shadow-[0_0_15px_rgba(255,0,0,0.5)]"></i>
+            </div>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold mb-6 text-gold">Untuk Kamu,</h2>
+            <div class="space-y-4 text-gray-200 font-light text-base md:text-lg leading-relaxed">
+                <p>Aku merasa nyaman sekali sama kamu, kak.</p>
+                <p>Aku menemukan hangat dan bahagia.</p>
+                <p>Seolah kamu jawaban dari perjalanan panjangku.</p>
+            </div>
+            <div class="ornament-line my-8"></div>
+            <button onclick="nextStep(3)" class="px-8 py-3 text-gold border border-gold rounded-full hover:bg-gold hover:text-burgundy-900 transition-colors duration-300">
+                Lanjut bacanya <i class="fa-solid fa-chevron-down ml-2"></i>
+            </button>
+        </div>
+
+        <div id="step3" class="step flex-col items-center text-center glass-card p-8 md:p-12 rounded-3xl w-full">
+            <div class="relative w-32 h-32 mb-6 mx-auto">
+                <div class="absolute inset-0 bg-red-500 rounded-full blur-xl opacity-20 animate-pulse-slow"></div>
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXZpZGE2Z29wYmF3bXJpeHh1OXN2cmRpeGhzbW92ZWUzM2UxeXZxZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/l4pTdcifPZLpDjL1e/giphy.gif" alt="Cute Bear" class="w-full h-full object-cover rounded-full shadow-lg relative z-10 border-4 border-burgundy-700" onerror="this.src='https://placehold.co/200x200/5d0b13/d4af37?text=Love'">
+            </div>
+            <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4 text-gold">Jadi...</h2>
+            <p class="text-xl md:text-2xl text-white mb-10 font-medium">
+                Mau ga kakak jadi FWA aku?
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full justify-center relative min-h-[60px]">
+                <!-- Tombol YES -->
+                <button id="btn-yes" onclick="showResult('yes')" class="z-20 w-full sm:w-auto px-10 py-3 font-bold text-burgundy-900 bg-gradient-to-r from-gold to-yellow-200 rounded-full shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.7)] hover:scale-105 transition-all duration-300">
+                    MAU! ❤️
+                </button>
+                
+                <!-- Tombol NO (Akan bergerak menghindar) -->
+                <button id="btn-no" class="z-20 w-full sm:w-auto px-10 py-3 font-semibold text-gray-300 bg-transparent border-2 border-gray-500 rounded-full hover:bg-gray-800 transition-all">
+                    Ngga deh
+                </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-8 italic">*Coba aja klik yang ngga, wlee</p>
+        </div>
+
+        <div id="step4-yes" class="step flex-col items-center text-center glass-card p-10 rounded-3xl w-full">
+            <div class="text-red-500 mb-6 animate-heartbeat">
+                <i class="fa-solid fa-heart text-7xl drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]"></i>
+                <i class="fa-solid fa-heart text-4xl absolute -top-4 -right-4 drop-shadow-[0_0_10px_rgba(255,0,0,0.8)]"></i>
+                <i class="fa-solid fa-heart text-3xl absolute -bottom-2 -left-4 drop-shadow-[0_0_10px_rgba(255,0,0,0.8)]"></i>
+            </div>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-gold">YAYYYYY!!!</h1>
+            <h2 class="text-2xl text-white mb-6">Aku seneng banget!</h2>
+            <p class="text-lg text-gray-200 mb-8 font-light">
+                Mulai hari ini, aku akan belajar lebih lagi tentang kakak <br>
+                Makasih udah mau terima aku. I love you more than anything
+            </p>
+            <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-gold mx-auto shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                 <!-- Ganti dengan GIF pelukan atau bahagia -->
+                 <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWkzbTR1MnpzbjQ1MjI5anZ4aDQ0N3AyaHVnMnFvdjF2eDZrcHhqdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Hug" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Catatan: Browser modern memblokir autoplay audio tanpa interaksi user, makanya diputar saat klik pertama -->
+    <audio id="bgm" loop preload="auto">
+        <!-- Gunakan instrumen piano atau lagu romantis yang soft -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_247a32bfcc.mp3?filename=romantic-piano-122971.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // --- 1. Navigasi Antar Langkah ---
+        let currentStep = 1;
+        const bgm = document.getElementById('bgm');
+        let audioPlayed = false;
+
+        function nextStep(step) {
+            // Mainkan musik pada interaksi pertama
+            if (!audioPlayed) {
+                bgm.volume = 0.5; // Set volume 50%
+                bgm.play().catch(e => console.log("Audio autoplay dicegah browser."));
+                audioPlayed = true;
+            }
+
+            // Sembunyikan langkah saat ini
+            const currentEl = document.querySelector('.step.active');
+            currentEl.classList.remove('active');
+            
+            // Sedikit delay untuk efek fade out
+            setTimeout(() => {
+                // Tampilkan langkah berikutnya
+                const nextEl = document.getElementById('step' + step);
+                nextEl.classList.add('active');
+                
+                // Jika masuk ke langkah 3, reset posisi tombol NO
+                if(step === 3) {
+                    resetNoButton();
+                }
+            }, 300);
+        }
+
+        function showResult(result) {
+            if(result === 'yes') {
+                const currentEl = document.querySelector('.step.active');
+                currentEl.classList.remove('active');
+                
+                setTimeout(() => {
+                    document.getElementById('step4-yes').classList.add('active');
+                    // Memicu ledakan bunga mawar yang meriah!
+                    triggerExplosion();
+                    createMoreParticles();
+                }, 300);
+            }
+        }
+
+        // --- 2. Logika Tombol "Tidak" yang Menghindar ---
+        const btnNo = document.getElementById('btn-no');
+        const step3Container = document.getElementById('step3');
+
+        // Fungsi untuk menggerakkan tombol ke posisi random
+        function moveButton() {
+            const containerRect = step3Container.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            // Batas pergerakan agar tidak keluar dari container card
+            const maxX = containerRect.width - btnRect.width - 40; // padding
+            const maxY = containerRect.height - btnRect.height - 40;
+            
+            // Hitung posisi random (bisa negatif atau positif dari posisi awal)
+            // Gunakan absolute position sementara untuk efek ini
+            
+            // Ubah position ke absolute jika belum
+            if (btnNo.style.position !== 'absolute') {
+                 // Simpan dimensi asli agar layout tidak berantakan
+                 btnNo.style.width = btnRect.width + 'px';
+                 btnNo.style.position = 'absolute';
+            }
+
+            // Generate posisi random di dalam container
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * (containerRect.height / 2))); // Jangan terlalu ke atas nutupin teks
+
+            // Ubah z-index agar selalu di atas
+            btnNo.style.zIndex = "50";
+            btnNo.style.left = `${randomX}px`;
+            // Atur posisi Y relatif terhadap bagian bawah agar lebih natural jatuhnya
+            btnNo.style.bottom = `${randomY}px`;
+            btnNo.style.top = 'auto'; // Reset top
+        }
+
+        // Event listener untuk desktop (hover)
+        btnNo.addEventListener('mouseover', moveButton);
+        
+        // Event listener untuk mobile (touch)
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Mencegah klik ter-trigger di mobile
+            moveButton();
+        });
+
+        function resetNoButton() {
+            btnNo.style.position = 'relative';
+            btnNo.style.left = 'auto';
+            btnNo.style.bottom = 'auto';
+            btnNo.style.top = 'auto';
+            btnNo.style.zIndex = "20";
+        }
+
+        // --- 3. Animasi Kelopak Mawar Jatuh & Ledakan (Canvas Hujan Partikel) ---
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let explosionParticles = []; // Menyimpan partikel ledakan mawar
+        let numParticles = 30; // Jumlah awal kelopak
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Kelas untuk partikel kelopak mawar meledak (Explosion)
+        class ExplosionPetal {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.angle = Math.random() * Math.PI * 2; // Arah ledakan melingkar acak
+                this.speed = Math.random() * 12 + 4; // Kecepatan ledakan radial keluar
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+                this.gravity = 0.15; // Tarikan gravitasi bumi yang lembut
+                this.friction = 0.96; // Gesekan udara agar melambat perlahan
+                this.size = Math.random() * 12 + 6; // Variasi ukuran mawar meledak
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                
+                // Variasi warna merah mawar dan kilau emas
+                const colors = ['#ff1a53', '#e6003c', '#ff4d79', '#981e40', '#d4af37'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = 1.0;
+                this.fadeSpeed = Math.random() * 0.015 + 0.005; // Kecepatan memudar di udara
+            }
+
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.opacity -= this.fadeSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.fillStyle = this.color;
+                
+                // Menggambar kelopak berbentuk mawar/hati kecil
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(this.size, -this.size, this.size * 2, this.size, 0, this.size * 1.5);
+                ctx.bezierCurveTo(-this.size * 2, this.size, -this.size, -this.size, 0, 0);
+                ctx.fill();
+
+                // Tambahkan putik mawar mini berwarna emas berkilau di dalam kelopak non-emas
+                if (this.color !== '#d4af37') {
+                    ctx.fillStyle = '#d4af37';
+                    ctx.beginPath();
+                    ctx.arc(0, this.size * 0.3, this.size * 0.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 5; // Ukuran kelopak 5-13px
+                this.speedY = Math.random() * 1 + 0.5; // Kecepatan jatuh
+                this.speedX = (Math.random() - 0.5) * 1; // Goyangan ke kiri/kanan
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 2;
+                
+                // Variasi warna merah/burgundy
+                const colors = ['#981e40', '#711122', '#b3003b', '#cc0044'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5; // Efek melayang
+                this.rotation += this.rotationSpeed;
+
+                // Jika sudah melewati batas bawah layar, kembalikan ke atas
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+                
+                // Mencegah keluar dari sisi kiri/kanan terlalu jauh
+                if (this.x > canvas.width + 20) this.x = -20;
+                if (this.x < -20) this.x = canvas.width + 20;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                
+                // Menggambar bentuk seperti kelopak mawar
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(this.size, -this.size, this.size*2, this.size, 0, this.size*1.5);
+                ctx.bezierCurveTo(-this.size*2, this.size, -this.size, -this.size, 0, 0);
+                ctx.fill();
+                
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Petal());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Render kelopak mawar yang jatuh biasa (latar belakang)
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+
+            // Render kelopak mawar meledak (aktif hanya ketika tombol MAU diklik)
+            for (let i = explosionParticles.length - 1; i >= 0; i--) {
+                explosionParticles[i].update();
+                explosionParticles[i].draw();
+                
+                // Hapus partikel jika sudah transparan seutuhnya agar performa lancar
+                if (explosionParticles[i].opacity <= 0) {
+                    explosionParticles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Fungsi pemicu ledakan mawar dari tengah layar
+        function triggerExplosion() {
+            const startX = canvas.width / 2;
+            const startY = canvas.height / 2;
+            
+            // Lahirkan 150 kelopak mawar meledak dengan arah acak 360 derajat
+            for (let i = 0; i < 150; i++) {
+                explosionParticles.push(new ExplosionPetal(startX, startY));
+            }
+        }
+
+        // Fungsi untuk menambah partikel saat diterima
+        function createMoreParticles() {
+            numParticles = 80; // Menambah kepadatan kelopak jatuh di latar belakang
+            initParticles(); // Re-init
+        }
+
+        // Mulai animasi
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
